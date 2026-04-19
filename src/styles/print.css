@@ -1,0 +1,154 @@
+/* ===== Print Styles ===== */
+@media print {
+
+    /* Reset background and colors for printing */
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Hide non-essential elements */
+    nav,
+    footer,
+    .btn-primary,
+    .btn-secondary,
+    .back-to-top,
+    .sticky-cta,
+    .live-chat,
+    .cookie-consent,
+    .search-modal,
+    .theme-customizer,
+    .scroll-progress,
+    .animate-blob,
+    .animate-ticker,
+    .social-share,
+    video,
+    iframe,
+    audio,
+    [role="navigation"],
+    [role="complementary"],
+    button:not(.print-button) {
+        display: none !important;
+    }
+
+    /* Page breaks */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+
+    img,
+    table,
+    figure {
+        page-break-inside: avoid;
+    }
+
+    p,
+    blockquote {
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Links - show URL */
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+
+    a[href^="/"]:after {
+        content: " (swallowstack.com" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+
+    /* Ensure readable text */
+    * {
+        color: black !important;
+        background: white !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* Cards and sections */
+    .card {
+        border: 1px solid #ddd !important;
+        padding: 1rem !important;
+        margin-bottom: 1rem !important;
+        page-break-inside: avoid;
+    }
+
+    .section {
+        padding: 1rem 0 !important;
+    }
+
+    /* Gradient text - make it black */
+    .gradient-text {
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        -webkit-text-fill-color: black !important;
+        color: black !important;
+    }
+
+    /* Container */
+    .container-custom {
+        max-width: 100% !important;
+        padding: 0 1cm !important;
+    }
+
+    /* Images */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Tables */
+    table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd !important;
+        padding: 8px !important;
+        text-align: left !important;
+    }
+
+    /* Page margins */
+    @page {
+        margin: 2cm;
+    }
+
+    /* First page */
+    @page :first {
+        margin-top: 3cm;
+    }
+
+    /* Header for each printed page */
+    .print-header {
+        display: block !important;
+        text-align: center;
+        font-size: 10pt;
+        color: #666;
+        margin-bottom: 1cm;
+    }
+
+    /* Footer for each printed page */
+    .print-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 10pt;
+        color: #666;
+    }
+}
